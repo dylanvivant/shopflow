@@ -1,8 +1,8 @@
 # app/services/pricing.py
 from typing import Optional, List, Tuple
-from app.models import Product, Coupon
 
-TVA_RATE = 0.20
+from app.config import TVA_RATE, MONTANT_MINIMUM_COUPON, MONTANT_MINIMUM_GRATUIT
+from app.models import Product, Coupon
 
 
 def calcul_prix_ttc(prix_ht: float) -> float:
@@ -15,7 +15,7 @@ def appliquer_coupon(prix: float, coupon: Coupon) -> float:
     if not coupon.actif:
         raise ValueError(f"Coupon inactif : {coupon.code}")
     if not 0 < coupon.reduction <= 100:
-        raise ValueError(f"Réduction invalide : {coupon.reduction}.")
+        raise ValueError(f"réduction invalide : {coupon.reduction}.")
     return round(prix * (1 - coupon.reduction / 100), 2)
 
 
@@ -36,3 +36,37 @@ def calculer_remise(prix_original: float, prix_final: float) -> float:
     if prix_original <= 0:
         raise ValueError(f"Prix original invalide : {prix_original}")
     return round((1 - prix_final / prix_original) * 100, 2)
+
+
+def valider_coupon(coupon: Coupon, panier_total: float) -> bool:
+    """Valide qu'un coupon peut être appliqué sur un panier.
+
+    Args:
+        coupon: Instance Coupon avec code, reduction et actif.
+        panier_total: Montant total du panier en euros (HT ou TTC selon le contexte).
+
+    Returns:
+        True si toutes les règles de validation sont respectées.
+
+    Raises:
+        ValueError: Si le coupon est inactif, la réduction invalide,
+                    le montant minimum non atteint, ou le seuil gratuit non atteint.
+    """
+    if not coupon.actif:
+        raise ValueError(f"Coupon inactif : {coupon.code}")
+    if not 0 < coupon.reduction <= 100:
+        raise ValueError(
+            f"réduction invalide : {coupon.reduction} "
+            f"(doit être dans ]0, 100])"
+        )
+    if panier_total < MONTANT_MINIMUM_COUPON:
+        raise ValueError(
+            f"Montant minimum {MONTANT_MINIMUM_COUPON}€ non atteint "
+            f"(panier={panier_total}€)"
+        )
+    if coupon.reduction == 100 and panier_total < MONTANT_MINIMUM_GRATUIT:
+        raise ValueError(
+            f"Coupon 100% gratuit exige panier >= 50€ "
+            f"(panier={panier_total}€)"
+        )
+    return True

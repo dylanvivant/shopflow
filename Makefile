@@ -2,7 +2,7 @@
 # Commandes utilitaires pour le développement et la CI/CD
 
 .PHONY: help install test-unit test-integration test-all coverage lint \
-        bandit docker-up docker-down ci-up ci-down jenkins-password clean
+        bandit docker-up docker-down ci-up ci-down jenkins-password clean perf
 
 # ── AIDE ──────────────────────────────────────────────────────────────────────
 help:
@@ -16,6 +16,7 @@ help:
 	@echo "  make coverage         Lancer tous les tests avec rapport coverage"
 	@echo "  make lint             Vérifier le style PEP8 (flake8)"
 	@echo "  make bandit           Scan de sécurité (bandit)"
+	@echo "  make perf             Tests de performance Locust (50 users, 60s)"
 	@echo "  make pylint           Analyse statique (pylint)"
 	@echo "  make docker-up        Démarrer l'API + Redis (dev)"
 	@echo "  make docker-down      Arrêter les containers dev"
@@ -68,6 +69,16 @@ pylint:
 bandit:
 	bandit -r app/ -f json -o bandit-report.json --exit-zero
 	@echo "Rapport Bandit : bandit-report.json"
+
+perf:
+	locust -f tests/perf/locustfile.py \
+		--host=http://localhost:8000 \
+		--headless \
+		-u 50 -r 5 \
+		--run-time 60s \
+		--html=tests/perf/rapport_locust.html \
+		--csv=tests/perf/resultats
+	@echo "Rapport Locust : tests/perf/rapport_locust.html"
 
 # ── DOCKER DEV ────────────────────────────────────────────────────────────────
 docker-up:
