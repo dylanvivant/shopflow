@@ -1,0 +1,79 @@
+# ── Claude Code ───────────────────────────────────────────────
+.claude/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ── Environnements virtuels ────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# ── Variables d'environnement / secrets ───────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# ── Base de données locale ────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Rapports de tests et coverage ─────────────────────────────
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+junit-*.xml
+bandit-report.json
+pylint-report.txt
+
+# ── pytest ────────────────────────────────────────────────────
+.pytest_cache/
+.cache/
+
+# ── Mypy / type checkers ──────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ── IDE ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Docker ────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/

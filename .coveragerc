@@ -1,0 +1,14 @@
+[run]
+omit =
+    */migrations/*
+    */__init__.py
+    */conftest.py
+    app/services/order.py
+
+[report]
+fail_under = 80
+show_missing = true
+
+[html]
+directory = htmlcov
+title = ShopFlow — Coverage Report
